@@ -7,7 +7,7 @@
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-<style>
+<!--<style>
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
     --electric-violet: oklch(53.18% 0.28 296.97);
@@ -332,4 +332,43 @@
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
+<div class="shell">
+  
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand-wrap">
+      <div class="logo">📘</div>
+      <h1 class="brand">Student App</h1>
+    </div>
+
+    <nav class="nav">
+      <a 
+        routerLink="/" 
+        routerLinkActive="active" 
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Home
+      </a>
+
+      <a 
+        routerLink="/add" 
+        routerLinkActive="active" 
+        class="nav-link"
+      >
+        Add Student
+      </a>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <small>© {{ currentYear }} • Student Management</small>
+    </footer>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>
 

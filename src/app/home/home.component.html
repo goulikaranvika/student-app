@@ -1,0 +1,44 @@
+<div class="header-row">
+  <div>
+    <div class="h-title">STUDENTS</div>
+    <div class="h-sub"></div>
+  </div>
+
+  <!--<div>
+    <a routerLink="/add" class="btn-primary">➕ Add Student</a>
+  </div>-->
+</div>
+
+<div class="card">
+  <table class="students-table" style="width:100%; border-collapse:collapse;">
+    <thead style="background:linear-gradient(90deg,#2563eb,#7c3aed); color:#fff; text-transform:uppercase;">
+      <tr>
+        <th style="padding:12px 10px; text-align:left;">Id</th>
+        <th style="padding:12px 10px; text-align:left;">Name</th>
+        <th style="padding:12px 10px; text-align:left;">Class</th>
+        <th style="padding:12px 10px; text-align:left;">Gender</th>
+        <th style="padding:12px 10px; text-align:left;">Hobby</th>
+        <th style="padding:12px 10px; text-align:left;">Fav Subject</th>
+        <!--<th style="padding:12px 10px; text-align:left;">Action</th>-->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students$ | async" style="transition:background .18s;">
+        <td style="padding:12px 10px;">{{s.id}}</td>
+        <td style="padding:12px 10px; font-weight:700;">{{s.name}}</td>
+        <td style="padding:12px 10px;">{{s.className}}</td>
+        <td style="padding:12px 10px;">{{s.gender}}</td>
+        <td style="padding:12px 10px;">{{ s.hasHobby | hobby:s.hobby }}</td>
+        <td style="padding:12px 10px;">{{s.favoriteSubject || '-'}}</td>
+        <td style="padding:12px 10px;">
+          <!--<button class="btn-ghost" title="Edit (not implemented yet)">✏️</button>
+          <button class="btn-ghost" title="Delete (not implemented yet)" style="margin-left:8px;">🗑️</button>-->
+        </td>
+      </tr>
+      <tr *ngIf="(students$ | async)?.length === 0">
+        <td colspan="7" style="padding:18px; text-align:center; color:#6b7280;">No students yet. Click Add Student to create one.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

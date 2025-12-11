@@ -1,0 +1,97 @@
+<div style="max-width:780px;margin:auto;">
+  <div class="header-row" style="margin-bottom:12px;">
+    <div>
+      <div style="font-weight:800;font-size:20px;">Add Student</div>
+      <div style="color:#6b7280;font-weight:600;">Fill details and click Save to add student</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label style="display:block;margin-top:10px;font-weight:700;">Name</label>
+      <input formControlName="name" placeholder="Full name" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px;">
+
+      <div class="error" *ngIf="name.invalid && (name.dirty || name.touched)" style="margin-top:8px;color:#b91c1c;">
+        <small *ngIf="name.hasError('required')">Name is required.</small>
+        <small *ngIf="name.hasError('minlength')">Minimum 5 characters required.</small>
+      </div>
+
+      <label style="display:block;margin-top:12px;font-weight:700;">Class</label>
+      <select formControlName="className" style="width:100%;padding:10px;border-radius:8px;border:1px solid #050505;margin-top:6px;">
+        <option value="">-- select class --</option>
+        <option *ngFor="let c of classes" [value]="c">{{c}}</option>
+      </select>
+      <!-- CLASS MESSAGE SECTION -->
+<div class="class-note" *ngIf="form.value.className">
+  <ng-container [ngSwitch]="form.value.className">
+    
+    <div *ngSwitchCase="'Class 9'" class="note-box note-blue">
+      You will appear in board exams soon. All the Best !!
+    </div>
+
+    <div *ngSwitchCase="'Class 6'" class="note-box note-green">
+      Welcome to middle school!
+    </div>
+
+    <div *ngSwitchDefault class="note-box note-yellow">
+      Education and hobby go hand in hand!
+    </div>
+
+  </ng-container>
+</div>
+
+
+      <div style="margin-top:12px;">
+  <label style="font-weight:700;">Gender</label>
+
+  <div style="margin-top:6px; display:flex; align-items:center; gap:20px;">
+    <label style="display:flex; align-items:center; gap:6px;">
+      <input type="radio" formControlName="gender" value="Male"> 
+      <span>Male</span>
+    </label>
+
+    <label style="display:flex; align-items:center; gap:6px;">
+      <input type="radio" formControlName="gender" value="Female"> 
+      <span>Female</span>
+    </label>
+  </div>
+</div>
+
+<div style="margin-top:12px;">
+  <label style="
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+      font-weight:700;
+      cursor:pointer;">
+    <input type="checkbox" formControlName="hasHobby">
+    I have a hobby
+  </label>
+</div>
+
+
+
+
+
+      <div *ngIf="form.get('hasHobby')?.value" style="margin-top:10px;">
+        <label style="display:block;font-weight:700;">Hobby</label>
+        <input formControlName="hobby" placeholder="Your hobby" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px;">
+      </div>
+
+      <label style="display:block;margin-top:12px;font-weight:700;">Favorite Subject</label>
+      <select formControlName="favoriteSubject" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px;">
+        <option value="">-- none --</option>
+        <option *ngFor="let s of subjects" [value]="s">{{s}}</option>
+      </select>
+
+      <div style="display:flex;gap:12px;margin-top:18px;justify-content:flex-end;">
+        <div class="form-actions">
+  <button type="button" class="btn-ghost" (click)="cancel()">Cancel</button>
+  <button type="submit" class="btn-save">Save Student</button>
+</div>
+
+      </div>
+    </form>
+  </div>
+</div>
